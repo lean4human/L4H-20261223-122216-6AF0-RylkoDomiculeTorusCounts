@@ -9,5 +9,33 @@
   "harness_revision": "c3cc674c329f4bbd68aeccbe70e4f853dbaeba06",
   "repository": "lean4human/L4H-20261223-122216-6AF0-RylkoDomiculeTorusCounts",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "written-result",
+      "state": "preparing",
+      "target_digest": "20f28d1cd6d528fb4ea0154e8e6c0a07fad395d1aca6aca76219a770df9037da",
+      "source": {
+        "revision": "2ff72480d61c4e2e54c88b1dd85fcafdf738c432",
+        "path": "README.md",
+        "sha256": "11db139374a265f69acda3dc3be88eca7a5feff3fb58cee3e75499a778762a91",
+        "authors": [
+          "Dawid Ryłko"
+        ],
+        "locator": "OEIS A401670, revision nine, lines two through seven, the numerical comparison on line ten, and the example on line eleven. The offset on line nineteen is zero.",
+        "prior_credit": "Dawid Ryłko published these counts and the numerical comparison. He reports agreement between two programs through side twelve and a modular computation with an extra check for the last two boards."
+      },
+      "reading": {
+        "en": {
+          "statement": "On a labelled $2n\\times 2n$ square grid, identify opposite edges. From each cell take one undirected edge to each of its right, lower left, lower and lower right neighbours, with coordinates read modulo $2n$. Retain each edge separately, even if its endpoints duplicate those of another edge. A domicule tiling selects edges so that every cell belongs to exactly one selected edge. Diagonals may cross. Write $a(n)$ for the number of tilings, with $a(0)=1$ for the empty board.\n\nThe reported counts are\n\n$a(0)=1$\n\n$a(1)=24$\n\n$a(2)=17552$\n\n$a(3)=1393836408$\n\n$a(4)=10460530355843328$\n\n$a(5)=7259829482503772231361024$\n\n$a(6)=464778919849879305868191391185324176$\n\n$a(7)=2743949253453878323721620757393919402021091285528$\n\n$a(8)=1493818604384654177402428232647033968399591852459255168583663616$\n\nUse the numerical estimate $s_0=0.5655119110413253$ from A401669. At $n=8$ the discrepancy $\\log(a(8)/2)/256-s_0$ lies strictly between $4.45\\times10^{-10}$ and $4.55\\times10^{-10}$. This spells out the reported two significant figures using the estimate. It gives no certified error bound on the true entropy.",
+          "title": "Domicule tiling counts on the first nine even square tori",
+          "value": "A verification must count all labelled edge sets at every listed size. The numerical comparison uses the quoted decimal estimate separately from the limiting claim."
+        },
+        "zh": {
+          "statement": "把带标号的 $2n\\times 2n$ 方格的两对对边分别粘合。从每个格子分别向右、左下、正下、右下各取一条无向边，坐标按 $2n$ 取模。即使端点相同，不同位置或方向产生的边仍分别保留。选取若干条边，使每个格子恰好属于一条选中的边，就得到一种双格铺法。两条对角线允许交叉。记铺法数为 $a(n)$，空棋盘约定 $a(0)=1$。\n\n原文列出以下数值。\n\n$a(0)=1$\n\n$a(1)=24$\n\n$a(2)=17552$\n\n$a(3)=1393836408$\n\n$a(4)=10460530355843328$\n\n$a(5)=7259829482503772231361024$\n\n$a(6)=464778919849879305868191391185324176$\n\n$a(7)=2743949253453878323721620757393919402021091285528$\n\n$a(8)=1493818604384654177402428232647033968399591852459255168583663616$\n\n取 A401669 报告的数值估计 $s_0=0.5655119110413253$。当 $n=8$ 时，差值 $\\log(a(8)/2)/256-s_0$ 严格介于 $4.45\\times10^{-10}$ 和 $4.55\\times10^{-10}$ 之间。这是用估计值表述原文保留两位有效数字的比较，不能据此确定真实熵的误差界。",
+          "title": "前九个偶数边长方形环面的双格铺法数",
+          "value": "逐项核验要求数清每种规模的所有带标号边集。数值比较采用作者报告的小数估计，另行检验一般极限问题。"
+        }
+      }
+    }
+  }
 }

@@ -1,0 +1,183 @@
+{
+  "clauses": [
+    {
+      "excerpt": "2n X 2n",
+      "id": "side",
+      "lean_fragment": "Fin (2 * n) × Fin (2 * n)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "king's graph",
+      "id": "moves",
+      "lean_fragment": "def rylkoStep",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "toroidal grid",
+      "id": "wrap",
+      "lean_fragment": "(r + 1) % w",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "each of them counts as a separate piece",
+      "id": "parallel",
+      "lean_fragment": "Finset (Fin w × Fin w × Fin 4)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "perfect matchings",
+      "id": "coverage",
+      "lean_fragment": "∀ i j : Fin w, ∃! e, e ∈ E ∧ rylkoIncident e i j",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Number of domicule tilings",
+      "id": "count",
+      "lean_fragment": "Nat.card {E : Finset",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "1",
+      "id": "empty",
+      "lean_fragment": "1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "24",
+      "id": "small",
+      "lean_fragment": "24",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "17552",
+      "id": "four",
+      "lean_fragment": "17552",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "1393836408",
+      "id": "six",
+      "lean_fragment": "1393836408",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "10460530355843328",
+      "id": "eight",
+      "lean_fragment": "10460530355843328",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "7259829482503772231361024",
+      "id": "ten",
+      "lean_fragment": "7259829482503772231361024",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "464778919849879305868191391185324176",
+      "id": "twelve",
+      "lean_fragment": "464778919849879305868191391185324176",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "2743949253453878323721620757393919402021091285528",
+      "id": "fourteen",
+      "lean_fragment": "2743949253453878323721620757393919402021091285528",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "1493818604384654177402428232647033968399591852459255168583663616",
+      "id": "sixteen",
+      "lean_fragment": "1493818604384654177402428232647033968399591852459255168583663616",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "a(0)-a(6)",
+      "id": "indices",
+      "lean_fragment": "∀ n : Fin 9, rylkoTorus n.val = rylkoData.getD n.val 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "where s = A401669",
+      "id": "estimate",
+      "lean_fragment": "5655119110413253 / 10 ^ 16",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "log(a(8)/2)/256",
+      "id": "loggap",
+      "lean_fragment": "Real.log ((rylkoTorus 8 : ℝ) / 2) / 256",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "4.5*10^-10",
+      "id": "rounding",
+      "lean_fragment": "445 / 10 ^ 12 < gap ∧ gap < 455 / 10 ^ 12",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-2ff72480d61c4e2e54c88b1dd85fcafdf738c432",
+  "reading": {
+    "en": {
+      "contribution": "A verification must count all labelled edge sets at every listed size. The numerical comparison uses the quoted decimal estimate separately from the limiting claim.",
+      "credit": "Dawid Ryłko published these counts and the numerical comparison. He reports agreement between two programs through side twelve and a modular computation with an extra check for the last two boards.",
+      "motivation": "The smallest torus tests the edge convention. The larger tori provide finite data against which to test the proposed leading factor.",
+      "statement": "On a labelled $2n\\times 2n$ square grid, identify opposite edges. From each cell take one undirected edge to each of its right, lower left, lower and lower right neighbours, with coordinates read modulo $2n$. Retain each edge separately, even if its endpoints duplicate those of another edge. A domicule tiling selects edges so that every cell belongs to exactly one selected edge. Diagonals may cross. Write $a(n)$ for the number of tilings, with $a(0)=1$ for the empty board.\n\nThe reported counts are\n\n$a(0)=1$\n\n$a(1)=24$\n\n$a(2)=17552$\n\n$a(3)=1393836408$\n\n$a(4)=10460530355843328$\n\n$a(5)=7259829482503772231361024$\n\n$a(6)=464778919849879305868191391185324176$\n\n$a(7)=2743949253453878323721620757393919402021091285528$\n\n$a(8)=1493818604384654177402428232647033968399591852459255168583663616$\n\nUse the numerical estimate $s_0=0.5655119110413253$ from A401669. At $n=8$ the discrepancy $\\log(a(8)/2)/256-s_0$ lies strictly between $4.45\\times10^{-10}$ and $4.55\\times10^{-10}$. This spells out the reported two significant figures using the estimate. It gives no certified error bound on the true entropy.",
+      "title": "Domicule tiling counts on the first nine even square tori"
+    },
+    "zh": {
+      "contribution": "逐项核验要求数清每种规模的所有带标号边集。数值比较采用作者报告的小数估计，另行检验一般极限问题。",
+      "credit": "Dawid Ryłko 公布了数表和数值比较。他报告两种程序在边长不超过十二时结果一致，最后两项由模运算程序算出，并用额外的素数核验。",
+      "motivation": "最小的非空环面可以检验怎样计重边。更大的环面提供了核对渐近系数的有限数据。",
+      "statement": "把带标号的 $2n\\times 2n$ 方格的两对对边分别粘合。从每个格子分别向右、左下、正下、右下各取一条无向边，坐标按 $2n$ 取模。即使端点相同，不同位置或方向产生的边仍分别保留。选取若干条边，使每个格子恰好属于一条选中的边，就得到一种双格铺法。两条对角线允许交叉。记铺法数为 $a(n)$，空棋盘约定 $a(0)=1$。\n\n原文列出以下数值。\n\n$a(0)=1$\n\n$a(1)=24$\n\n$a(2)=17552$\n\n$a(3)=1393836408$\n\n$a(4)=10460530355843328$\n\n$a(5)=7259829482503772231361024$\n\n$a(6)=464778919849879305868191391185324176$\n\n$a(7)=2743949253453878323721620757393919402021091285528$\n\n$a(8)=1493818604384654177402428232647033968399591852459255168583663616$\n\n取 A401669 报告的数值估计 $s_0=0.5655119110413253$。当 $n=8$ 时，差值 $\\log(a(8)/2)/256-s_0$ 严格介于 $4.45\\times10^{-10}$ 和 $4.55\\times10^{-10}$ 之间。这是用估计值表述原文保留两位有效数字的比较，不能据此确定真实熵的误差界。",
+      "title": "前九个偶数边长方形环面的双格铺法数"
+    }
+  },
+  "repository": "lean4human/L4H-20261223-122216-6AF0-RylkoDomiculeTorusCounts",
+  "review_scope": {
+    "boundary_cases": "The list has length nine, so the default entry is unreachable. The decimal in the comparison stands for the reported central estimate. The strict interval isolates its rounded difference without asserting that the estimate equals the unknown entropy.",
+    "correspondence": {
+      "conclusion": "All nine counts agree with the list and the final numerical comparison falls in the specified rounding interval.",
+      "correspondence": "An edge is labelled by its start row, start column and one of four directions. Codes zero through three mean right, down left, down and down right. Each undirected adjacency occurs once for sides at least four. On side two the labels distinguish the two horizontal, two vertical and four diagonal incidences. A finite set of labels removes order, and the unique incidence condition covers each cell once. The list has length nine, so the default entry is unreachable. The decimal in the comparison stands for the reported central estimate. The strict interval isolates its rounded difference without asserting that the estimate equals the unknown entropy.",
+      "definitions": "The size parameter is a nonnegative integer. Count each set of edges once. Rotations and reflections do not identify tilings. On the board of side two the horizontal and vertical neighbours each have two connecting edges and the diagonal neighbour has four.",
+      "hypotheses": "The list includes the empty board and ends at side sixteen. The comparison uses the stated decimal as an exact rational input.",
+      "reviewer": "site-review-G8MEnVFvcAmpozNFyPkifkv8s0khDzPnxF9y1R7nvWE",
+      "scope": "The list has length nine, so the default entry is unreachable. The decimal in the comparison stands for the reported central estimate. The strict interval isolates its rounded difference without asserting that the estimate equals the unknown entropy.",
+      "source_statement": "On a labelled $2n\\times 2n$ square grid, identify opposite edges. From each cell take one undirected edge to each of its right, lower left, lower and lower right neighbours, with coordinates read modulo $2n$. Retain each edge separately, even if its endpoints duplicate those of another edge. A domicule tiling selects edges so that every cell belongs to exactly one selected edge. Diagonals may cross. Write $a(n)$ for the number of tilings, with $a(0)=1$ for the empty board.\n\nThe reported counts are\n\n$a(0)=1$\n\n$a(1)=24$\n\n$a(2)=17552$\n\n$a(3)=1393836408$\n\n$a(4)=10460530355843328$\n\n$a(5)=7259829482503772231361024$\n\n$a(6)=464778919849879305868191391185324176$\n\n$a(7)=2743949253453878323721620757393919402021091285528$\n\n$a(8)=1493818604384654177402428232647033968399591852459255168583663616$\n\nUse the numerical estimate $s_0=0.5655119110413253$ from A401669. At $n=8$ the discrepancy $\\log(a(8)/2)/256-s_0$ lies strictly between $4.45\\times10^{-10}$ and $4.55\\times10^{-10}$. This spells out the reported two significant figures using the estimate. It gives no certified error bound on the true entropy."
+    },
+    "dependencies": "Finite edge sets, modular coordinates, cardinalities, matrix powers and trace, real logarithms, exponentials and limits as applicable.",
+    "domains": "The size parameter is a nonnegative integer. Count each set of edges once. Rotations and reflections do not identify tilings. On the board of side two the horizontal and vertical neighbours each have two connecting edges and the diagonal neighbour has four.",
+    "nonvacuity": "There is one empty edge set at size zero. At every positive even side one may pair columns zero and one, two and three, and so on in each row. These edges also fit the free board.",
+    "preparer": "site-publication-2ff72480d61c4e2e54c88b1dd85fcafdf738c432",
+    "reviewer": "site-review-G8MEnVFvcAmpozNFyPkifkv8s0khDzPnxF9y1R7nvWE",
+    "source_sha256": "11db139374a265f69acda3dc3be88eca7a5feff3fb58cee3e75499a778762a91",
+    "target_digest": "20f28d1cd6d528fb4ea0154e8e6c0a07fad395d1aca6aca76219a770df9037da"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Dawid Ryłko"
+    ],
+    "locator": "OEIS A401670, revision nine, lines two through seven, the numerical comparison on line ten, and the example on line eleven. The offset on line nineteen is zero.",
+    "path": "README.md",
+    "prior_credit": "Dawid Ryłko published these counts and the numerical comparison. He reports agreement between two programs through side twelve and a modular computation with an extra check for the last two boards.",
+    "revision": "2ff72480d61c4e2e54c88b1dd85fcafdf738c432",
+    "sha256": "11db139374a265f69acda3dc3be88eca7a5feff3fb58cee3e75499a778762a91"
+  },
+  "source_digest": "11db139374a265f69acda3dc3be88eca7a5feff3fb58cee3e75499a778762a91",
+  "sources": {
+    "README.md": {
+      "sha256": "11db139374a265f69acda3dc3be88eca7a5feff3fb58cee3e75499a778762a91"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Analysis.SpecialFunctions.Log.Basic\nimport Mathlib.SetTheory.Cardinal.Finite\n\ndef rylkoStep (w j : ℕ) (d : Fin 4) : ℕ :=\n  if d.val = 0 then (j + 1) % w\n  else if d.val = 1 then (j + w - 1) % w\n  else if d.val = 2 then j\n  else (j + 1) % w\n\ndef rylkoIncident {w : ℕ} (e : Fin w × Fin w × Fin 4) (i j : Fin w) : Prop :=\n  let r := e.1.val\n  let c := e.2.1.val\n  let d := e.2.2\n  (i.val = r ∧ j.val = c) ∨\n    (i.val = (if d.val = 0 then r else (r + 1) % w) ∧ j.val = rylkoStep w c d)\n\ndef rylkoTiling (w : ℕ) (E : Finset (Fin w × Fin w × Fin 4)) : Prop :=\n  ∀ i j : Fin w, ∃! e, e ∈ E ∧ rylkoIncident e i j\n\nnoncomputable def rylkoTorus (n : ℕ) : ℕ :=\n  Nat.card {E : Finset (Fin (2 * n) × Fin (2 * n) × Fin 4) // rylkoTiling (2 * n) E}\n\ndef rylkoData : List ℕ :=\n  [1, 24, 17552, 1393836408, 10460530355843328, 7259829482503772231361024,\n   464778919849879305868191391185324176,\n   2743949253453878323721620757393919402021091285528,\n   1493818604384654177402428232647033968399591852459255168583663616]\n\ndef wishpool_target_prop : Prop :=\n  (∀ n : Fin 9, rylkoTorus n.val = rylkoData.getD n.val 0) ∧\n  (let estimate : ℝ := 5655119110413253 / 10 ^ 16\n   let gap := Real.log ((rylkoTorus 8 : ℝ) / 2) / 256 - estimate\n   445 / 10 ^ 12 < gap ∧ gap < 455 / 10 ^ 12)\n",
+    "state": "preparing",
+    "target_digest": "20f28d1cd6d528fb4ea0154e8e6c0a07fad395d1aca6aca76219a770df9037da"
+  },
+  "target_id": "proposition"
+}
